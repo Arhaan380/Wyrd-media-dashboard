@@ -1,0 +1,271 @@
+@import "tailwindcss";
+[data-dark] {
+  --bg: #f6f7fb;
+  --card: white;
+  --ink: #191e33;
+  --sub: #60697f;
+  --line: #e1e4ee;
+  --purple: #6143d8;
+  --red: #c12540;
+  --blue: #175dc1;
+  --orange: #a05108;
+  --green: #157355;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    14px/1.45 Arial,
+    sans-serif;
+}
+[data-dark="true"] {
+  color-scheme: dark;
+  --bg: #11131c;
+  --card: #1b1f2c;
+  --ink: #fafaff;
+  --sub: #afb7ce;
+  --line: #34394b;
+  --purple: #b2a1ff;
+  --red: #ff8999;
+  --blue: #88bdff;
+  --orange: #ffbd6b;
+  --green: #69dbb6;
+}
+.wrap {
+  width: min(1190px, 94%);
+  margin: auto;
+}
+header,
+section,
+.metric,
+.control,
+select {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+header {
+  border-width: 0 0 1px;
+  border-radius: 0;
+}
+.logo {
+  display: flex;
+  gap: 3px;
+  transform: skew(-17deg);
+  margin: 0 4px;
+}
+.logo i {
+  width: 7px;
+  height: 23px;
+  background: var(--purple);
+  border-radius: 2px;
+}
+.logo i:nth-child(2) {
+  height: 16px;
+  align-self: end;
+}
+button,
+select,
+summary {
+  cursor: pointer;
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+select,
+.control {
+  min-width: 0;
+  height: 39px;
+  padding: 0 11px;
+  font-size: 13px;
+}
+select {
+  text-overflow: ellipsis;
+}
+.muted,
+.headings,
+.pill,
+.low {
+  color: var(--sub);
+}
+.accent,
+.m0,
+.client_review {
+  color: var(--purple);
+}
+.m1,
+.late .due,
+.urgent {
+  color: var(--red);
+}
+.m2,
+.in_progress {
+  color: var(--blue);
+}
+.m3,
+.blocked,
+.high {
+  color: var(--orange);
+}
+.done {
+  color: var(--green);
+}
+.metric {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  text-align: left;
+  padding: 17px;
+  font-weight: 600;
+}
+.metric div {
+  color: var(--sub);
+}
+.metric b {
+  display: block;
+  color: var(--ink);
+  font-size: 27px;
+  line-height: 1.2;
+}
+.metric span,
+.pill {
+  background: color-mix(in srgb, currentColor 10%, transparent);
+  border-radius: 10px;
+  padding: 12px;
+}
+.metric[aria-pressed="true"] {
+  border-color: currentColor;
+  box-shadow: 0 0 0 1px currentColor;
+  background: color-mix(in srgb, currentColor 5%, var(--card));
+}
+.metric:hover,
+.control:hover,
+select:hover {
+  border-color: currentColor;
+}
+.filters {
+  grid-template-columns: 2fr repeat(5, 1fr) 55px;
+}
+section {
+  overflow: hidden;
+}
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 135px 104px 95px 85px 16px;
+  align-items: center;
+  padding: 15px 20px;
+  gap: 10px;
+}
+.headings,
+.extra,
+summary:hover,
+details[open] {
+  background: color-mix(in srgb, var(--sub) 6%, var(--card));
+}
+.headings {
+  text-transform: uppercase;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  padding-block: 12px;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+details,
+footer {
+  border-top: 1px solid var(--line);
+}
+.late summary {
+  box-shadow: inset 3px 0 var(--red);
+}
+.pill {
+  justify-self: start;
+  padding: 4px 10px;
+  border-radius: 22px;
+  font-size: 12px;
+  font-weight: bold;
+}
+.avatars span {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  font-size: 11px;
+  font-weight: bold;
+  color: #47388f;
+  background: #e4dfff;
+  border: 2px solid var(--card);
+}
+.avatars span + span {
+  margin-left: -5px;
+  background: #caf0ee;
+  color: #135e61;
+}
+details[open] .more {
+  transform: rotate(180deg);
+}
+@media (max-width: 1050px) {
+  .filters {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .filters label {
+    grid-column: 1/-1;
+  }
+}
+@media (max-width: 850px) {
+  .headings {
+    display: none;
+  }
+  .layout {
+    grid-template-columns: 1fr 1fr auto auto;
+    gap: 10px;
+    padding: 16px;
+    font-size: 13px;
+  }
+  .task {
+    grid-column: 1/3;
+    font-size: 14px;
+  }
+  .due {
+    grid-column: 3/5;
+    grid-row: 1;
+    text-align: right;
+  }
+  .pill {
+    white-space: nowrap;
+    padding: 4px 7px;
+  }
+}
+@media (max-width: 600px) {
+  .filters {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .metric {
+    padding: 12px;
+    gap: 9px;
+    font-size: 13px;
+  }
+  .metric span {
+    padding: 8px;
+  }
+  .metric b {
+    font-size: 23px;
+  }
+  header .wrap {
+    gap: 6px;
+  }
+  header b {
+    font-size: 15px;
+  }
+  header select {
+    max-width: 125px;
+  }
+  .logo i {
+    width: 5px;
+  }
+  .layout {
+    gap: 6px;
+    padding: 14px 10px;
+  }
+}
